@@ -88,19 +88,20 @@ export class configManager {
       )
 
     // Parse config string to Number and guard illegal values
-    const configNumber = Number(thresholdPrompt[0])
-    if (isConfigValid(thresholdPrompt, configNumber)) {
+    const answer = thresholdPrompt?.[0]
+    const configNumber = Number(answer)
+    if (isConfigValid(answer, configNumber)) {
       currentConfig.threshold = configNumber
       this.setConfiguration(currentConfig)
     }
 
-    function isConfigValid(thresholdPrompt, configNumber) {
+    // Accept only a non-empty answer that is a whole number >= 0
+    function isConfigValid(answer, configNumber) {
       return (
-        thresholdPrompt[0] !== null &&
-        thresholdPrompt[0] !== undefined &&
-        configNumber !== null &&
-        configNumber !== undefined &&
-        configNumber !== NaN
+        typeof answer === 'string' &&
+        answer.trim() !== '' &&
+        Number.isInteger(configNumber) &&
+        configNumber >= 0
       )
     }
   }
