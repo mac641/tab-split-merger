@@ -30,7 +30,18 @@ Then navigate to the downloaded directory and select `manifest.json`.
 [MDN: Your first extension](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/Your_first_WebExtension)
 
 ## Further information
-Check out [docs :book:](docs/docs.md) and [known issues :interrobang:](docs/known_issues.md).
+Check out [docs :book:](docs/docs.md) and [known issues :interrobang:](#known-issues-interrobang).
+
+## Known issues :interrobang:
+Be aware, that if used together with different tab managing addons like 
+"Tree Style Tab", there might be unexpected behavior.
+
+If Firefox is configured to *Never remember history*, the extension won't 
+work, because every window instance is handled as *private browsing*.
+
+Github Actions is most likely to fail while publishing the latest version, 
+because *web-ext* does not quite well support signing new versions of existing 
+apps. Nonetheless it is going to be submitted to AMO for review.
 
 ## Contributing :bulb:
 PRs are very welcome! :)
