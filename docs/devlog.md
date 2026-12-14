@@ -4,6 +4,7 @@ Features and fixes that have landed on `main`, newest first.
 
 ## Unreleased
 
+- fix: Repin tabs checkbox shows the saved setting after a restart
 - fix: Help menu item opens the docs on the `main` branch instead of `master`
 
 ## v1.2.2

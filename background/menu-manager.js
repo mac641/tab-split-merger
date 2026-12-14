@@ -62,13 +62,15 @@ export class menuManager {
       contexts: ['all', 'tab'],
       parentId: this.managerId
     })
+    // Show the saved setting; it defaults to true before the first save
+    const { repinTabs = true } = await browser.storage.local.get('repinTabs')
     browser.menus.remove(this.repinId)
     browser.menus.create({
       id: this.repinId,
       type: 'checkbox',
       title: 'Repin tabs',
       contexts: ['all', 'tab'],
-      checked: true,
+      checked: repinTabs,
       parentId: this.managerId
     })
     browser.menus.remove('separator-2')
