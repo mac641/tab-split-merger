@@ -4,6 +4,9 @@ Features and fixes that have landed on `main`, newest first.
 
 ## Unreleased
 
+## v2.0.0
+
+- feat!: requires Firefox 140 or later (Firefox for Android 142)
 - feat: Manifest V3 event page; the menu updates only while it opens, so nothing runs in the background between uses
 - feat: Settings page for the max window threshold and repin option, replacing the injected prompt
 - feat: split confirmation opens in its own small window and works on every page, including Firefox pages
