@@ -59,23 +59,10 @@ jobs:
       - name: Install web-ext
         run: npm install -g web-ext
 
-      # has to be validated via addons.mozilla.org for signing / upload success
-      # command is most likely to fail as stated at 
-      # https://extensionworkshop.com/documentation/develop/web-ext-command-reference/
-      # under '--channel'
-      - name: Sign extension
-        run: web-ext sign --api-key ${{ secrets.WEBEXT_API_KEY }} --api-secret ${{ secrets.WEBEXT_API_SECRET }} --id ${{ secrets.WEBEXT_ID }} --channel=listed
-
-  # Separate from publish, so the GitHub release exists even when AMO signing reports a
-  # failure (see known issues). Generated notes list merged PRs and new contributors.
-  release:
-    needs: [test, build]
-    runs-on: ubuntu-latest
-    if: startsWith(github.ref, 'refs/tags/v')
-    permissions:
-      contents: write
-    steps:
-      - name: Create GitHub release
-        run: gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --generate-notes
+      # The add-on ID comes from manifest.json. Listed versions go through AMO review,
+      # so submit without waiting for approval instead of timing out.
+      - name: Submit to AMO
+        run: web-ext sign --channel=listed --approval-timeout=0
         env:
-          GH_TOKEN: ${{ github.token }}
+          WEB_EXT_API_KEY: ${{ secrets.WEBEXT_API_KEY }}
+          WEB_EXT_API_SECRET: ${{ secrets.WEBEXT_API_SECRET }}
