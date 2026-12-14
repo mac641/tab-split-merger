@@ -1,5 +1,6 @@
 // Opened by background/actions.js with ?scope=…&windowId=…&count=…
 const params = new URLSearchParams(location.search)
+const windowId = Number(params.get('windowId'))
 
 // Theme colors are '#rrggbb'-style strings or [r, g, b] arrays
 function cssColor(value) {
@@ -33,7 +34,7 @@ async function applyTheme(windowId) {
   }
 }
 
-applyTheme(Number(params.get('windowId')))
+applyTheme(windowId)
   .catch(console.error)
   .finally(() => document.documentElement.classList.remove('loading'))
 
@@ -45,7 +46,7 @@ document.querySelector('#confirm').addEventListener('submit', async (event) => {
   await browser.runtime.sendMessage({
     type: 'split',
     scope: params.get('scope'),
-    windowId: Number(params.get('windowId'))
+    windowId
   })
   window.close()
 })
