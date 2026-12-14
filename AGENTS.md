@@ -26,7 +26,7 @@ PRs land on `main` with **rebase and merge**, so every branch commit lands on `m
 
 Commit messages follow [Conventional Commits](https://www.conventionalcommits.org/) (`feat:`, `fix:`, `ci:`, `docs:`, …). Every `feat` and `fix` commit adds a line under `## Unreleased` in `docs/devlog.md` in that same commit.
 
-Releases: bump `version` in `manifest.json`, move the `## Unreleased` lines under a `## v<version>` heading, then push a `v<version>` tag. CI publishes to AMO only on `v*` tags.
+Releases: bump `version` in `manifest.json`, move the `## Unreleased` lines under a `## v<version>` heading, then push a `v<version>` tag. On `v*` tags CI publishes to AMO and creates the GitHub release with generated notes.
 
 When suggesting a commit, follow `docs/agents/commits.md`.
 

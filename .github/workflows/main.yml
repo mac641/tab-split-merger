@@ -1,5 +1,14 @@
 name: Test, build and publish tab-split-merger
-on: push
+# Pushes to main and v* tags, plus pull requests (including ones from forks), so the
+# required test and build checks report on every PR without running twice
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+
+permissions:
+  contents: read
 
 jobs:
   test:
@@ -56,3 +65,17 @@ jobs:
       # under '--channel'
       - name: Sign extension
         run: web-ext sign --api-key ${{ secrets.WEBEXT_API_KEY }} --api-secret ${{ secrets.WEBEXT_API_SECRET }} --id ${{ secrets.WEBEXT_ID }} --channel=listed
+
+  # Separate from publish, so the GitHub release exists even when AMO signing reports a
+  # failure (see known issues). Generated notes list merged PRs and new contributors.
+  release:
+    needs: [test, build]
+    runs-on: ubuntu-latest
+    if: startsWith(github.ref, 'refs/tags/v')
+    permissions:
+      contents: write
+    steps:
+      - name: Create GitHub release
+        run: gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --generate-notes
+        env:
+          GH_TOKEN: ${{ github.token }}
