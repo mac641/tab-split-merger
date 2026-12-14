@@ -4,6 +4,10 @@ Features and fixes that have landed on `main`, newest first.
 
 ## Unreleased
 
+## v2.0.1
+
+- No changes to the extension. First 2.x version submitted to AMO: CI couldn't submit v2.0.0.
+
 ## v2.0.0
 
 - feat!: requires Firefox 140 or later (Firefox for Android 142)
