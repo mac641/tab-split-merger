@@ -18,7 +18,7 @@ Keep the extension _lean_: no build step and no runtime dependencies, the fewest
 
 ## Linked names
 
-The action IDs (the keys of `ACTIONS` in `background/actions.js` and the items in `background/menu.js`) double as the command names in `manifest.json`. `docs/docs.md` documents every menu item, shortcut and setting. When you rename or add one, update all of them.
+The action IDs (the keys of `ACTIONS` in `background/actions.js`, which the menu is built from) double as the command names in `manifest.json`. `docs/docs.md` documents every menu item, shortcut and setting. When you rename or add one, update all of them.
 
 ## Git
 

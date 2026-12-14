@@ -1,19 +1,10 @@
-import { availability } from './actions.js'
+import { ACTIONS, availability } from './actions.js'
 import { getSettings } from './settings.js'
 
 export const ROOT_ID = 'tabSplitMerger'
 export const HELP_ID = 'help'
 export const SETTINGS_ID = 'settings'
 export const REPIN_ID = 'configRepinTabs'
-
-// Action items start hidden; updateMenus shows the ones that apply
-const ACTION_ITEMS = [
-  { id: 'splitCurrentTabs', title: 'Split tabs in current window' },
-  { id: 'splitAllTabs', title: 'Split tabs in all windows' },
-  { id: 'moveLeft', title: 'Move all tabs located on the left' },
-  { id: 'moveRight', title: 'Move all tabs located on the right' },
-  { id: 'mergeWindows', title: 'Merge windows' }
-]
 
 // Firefox keeps these items across restarts, so this runs on install and update only
 export async function createMenus() {
@@ -32,8 +23,10 @@ export async function createMenus() {
       parentId: ROOT_ID
     },
     { id: 'separator-2', type: 'separator', parentId: ROOT_ID },
-    ...ACTION_ITEMS.map((item) => ({
-      ...item,
+    // Action items start hidden; updateMenus shows the ones that apply
+    ...Object.entries(ACTIONS).map(([id, { title }]) => ({
+      id,
+      title,
       parentId: ROOT_ID,
       visible: false
     }))
