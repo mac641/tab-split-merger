@@ -201,15 +201,17 @@ class windowManager {
     // Solve all Promises and repin previously unpinned tabs
     await Promise.all(promises)
     const repinTabs = await Promise.all(repin)
-    windows.forEach(async (windowObj) => {
-      if (windowObj === biggest) {
-        return
-      }
-      browser.tabs.move(windowMap.get(windowObj), {
-        index: -1,
-        windowId: biggest.id
-      })
-    })
+    // Wait for every move so tabs are repinned in their final window
+    await Promise.all(
+      windows
+        .filter((windowObj) => windowObj !== biggest)
+        .map((windowObj) =>
+          browser.tabs.move(windowMap.get(windowObj), {
+            index: -1,
+            windowId: biggest.id
+          })
+        )
+    )
 
     if (config.repinTabs) {
       this.afterRepin(repinTabs)
