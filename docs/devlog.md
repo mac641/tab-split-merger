@@ -4,6 +4,8 @@ Features and fixes that have landed on `main`, newest first.
 
 ## Unreleased
 
+- fix: Help menu item opens the docs on the `main` branch instead of `master`
+
 ## v1.2.2
 
 Baseline: what the extension already did when this log started.
