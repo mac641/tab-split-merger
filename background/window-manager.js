@@ -1,5 +1,5 @@
-import { configManager } from './configManager.js'
-import { menuManager } from './menuManager.js'
+import { configManager } from './config-manager.js'
+import { menuManager } from './menu-manager.js'
 
 class windowManager {
   constructor() {
