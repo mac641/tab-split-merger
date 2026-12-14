@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Tab Split Merger settings</title>
+    <link rel="stylesheet" href="pages.css" />
+    <script type="module" src="options.js"></script>
+  </head>
+  <body>
+    <form id="settings" class="settings">
+      <label class="setting">
+        <span>
+          <span class="title">Max window threshold</span>
+          <span class="hint">
+            Splits that would open more new windows than this ask first.
+          </span>
+        </span>
+        <input type="number" name="threshold" min="0" step="1" required />
+      </label>
+      <label class="setting">
+        <span>
+          <span class="title">Repin tabs</span>
+          <span class="hint">
+            Pin tabs again after splitting, merging or moving them.
+          </span>
+        </span>
+        <input type="checkbox" name="repinTabs" />
+      </label>
+    </form>
+  </body>
+</html>
