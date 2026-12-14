@@ -4,6 +4,12 @@ Features and fixes that have landed on `main`, newest first.
 
 ## Unreleased
 
+- feat: Manifest V3 event page; the menu updates only while it opens, so nothing runs in the background between uses
+- feat: Settings page for the max window threshold and repin option, replacing the injected prompt
+- feat: split confirmation opens in its own small window and works on every page, including Firefox pages
+- feat: needs only the menus, storage and theme permissions (activeTab dropped)
+- feat: confirmation window uses the active Firefox theme's colors
+- feat: splitting keeps each window's first tab in place instead of reopening every tab in a new window
 - fix: merge waits for all tabs to move before repinning them
 - fix: max window threshold only accepts whole numbers of 0 or more
 - fix: Repin tabs checkbox shows the saved setting after a restart

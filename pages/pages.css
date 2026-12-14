@@ -1,0 +1,155 @@
+/* Firefox's design tokens (Nova, Firefox 162), read from about:addons, so the pages match
+   Firefox's own settings and dialogs. pages/confirm.js overrides --background, --text,
+   --accent and --accent-text with the active theme's colors when Firefox exposes them. */
+:root {
+  color-scheme: light dark;
+  font-family: system-ui, sans-serif;
+  font-size: 15px;
+  --background: light-dark(#ffffff, #252428);
+  --text: light-dark(#180e30, #f2f0f8);
+  --accent: light-dark(#764edd, #b89cff);
+  --accent-text: light-dark(#ffffff, #252428);
+  --border: light-dark(#b7b6ba, #949297);
+  --error: light-dark(#c52d4f, #ffb6bf);
+  --radius: 8px;
+  /* Derived, so a theme's colors stay coherent */
+  --muted: color-mix(in srgb, var(--text) 69%, transparent);
+  --hover: color-mix(in srgb, var(--accent) 30%, var(--background));
+  --accent-hover: color-mix(in srgb, var(--accent) 80%, var(--text));
+  color: var(--text);
+}
+
+/* Hidden until the theme colors are applied, so the dialog doesn't flash */
+html.loading body {
+  visibility: hidden;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+h1 {
+  margin: 0;
+  font-size: 1.13rem;
+  font-weight: 600;
+}
+
+p {
+  margin: 0;
+}
+
+button {
+  min-width: 6.5em;
+  padding: 0.45em 1.1em;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-weight: 600;
+}
+
+button:hover {
+  background: var(--hover);
+}
+
+button.primary {
+  border-color: transparent;
+  background: var(--accent);
+  color: var(--accent-text);
+}
+
+button.primary:hover {
+  background: var(--accent-hover);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Confirmation dialog: its own window, so it paints its background */
+html:has(.dialog) {
+  background: var(--background);
+}
+
+.dialog {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5em;
+  height: 100vh;
+  padding: 1.25em 1.25em 1em;
+}
+
+.dialog p {
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+.buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5em;
+  margin-block-start: auto;
+}
+
+/* Settings: embedded in the about:addons card. Firefox paints the frame opaque in dark
+   mode, so it paints the card's own color to blend in. */
+html:has(.settings) {
+  background: var(--background);
+}
+
+.settings {
+  max-width: 40em;
+}
+
+.setting {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5em;
+  padding-block: 0.8em;
+  border-block-end: 1px solid color-mix(in srgb, var(--border) 50%, transparent);
+}
+
+.setting:last-child {
+  border-block-end: 0;
+}
+
+.title {
+  display: block;
+  font-weight: 600;
+}
+
+.hint {
+  display: block;
+  margin-block-start: 0.15em;
+  color: var(--muted);
+  font-size: 0.867rem;
+}
+
+input[type='number'] {
+  width: 5.5em;
+  padding: 0.35em 0.5em;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+}
+
+input[type='number']:invalid {
+  border-color: var(--error);
+  outline-color: var(--error);
+}
+
+input[type='checkbox'] {
+  width: 1.1em;
+  height: 1.1em;
+  margin: 0;
+  accent-color: var(--accent);
+}

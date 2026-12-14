@@ -6,7 +6,9 @@ Firefox WebExtension that splits tabs into windows and merges them back.
 
 Keep the extension _lean_: no build step and no runtime dependencies, the fewest permissions, and an event-driven background page that works only in response to an event. When two approaches both work, choose the simpler one that runs faster.
 
-- No host permissions, by design. The background page can't show dialogs, so `confirm`/`prompt` are injected into the active tab via `activeTab` (`config-manager.js`).
+- Manifest V3 event page (`background/background.js`): register every listener at the top level, keep no state in memory between events (settings live in `storage.local`), and create menus only in `runtime.onInstalled`.
+- No host permissions and no script injection, by design. Dialogs and settings are extension pages in `pages/`.
+- `pages/pages.css` copies Firefox's design tokens (Nova, read from about:addons in Firefox 162), because extension pages can't use them directly. When Firefox's look changes, re-read the tokens and update that file.
 
 ## Checks
 
@@ -16,7 +18,7 @@ Keep the extension _lean_: no build step and no runtime dependencies, the fewest
 
 ## Linked names
 
-The menu item IDs in `background/menu-manager.js` double as the command names in `manifest.json`. `docs/docs.md` documents every menu item, shortcut and setting. When you rename or add one, update all three.
+The action IDs (the keys of `ACTIONS` in `background/actions.js` and the items in `background/menu.js`) double as the command names in `manifest.json`. `docs/docs.md` documents every menu item, shortcut and setting. When you rename or add one, update all of them.
 
 ## Git
 

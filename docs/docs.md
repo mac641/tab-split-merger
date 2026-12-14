@@ -1,8 +1,8 @@
 ## Documentation
-This extension adds menu options to all open tabs except those in 
-*Private Windows*. You can find them by performing a *right click* on the 
-currently *active tab* (It only works on active tabs since the extension has 
-no host permission).  
+This extension adds a menu to the page and tab context menus. You can find it 
+by performing a *right click* on a page or a tab. Actions always apply to the 
+*active tab* of the focused window. Private windows are only handled if you 
+allow the extension to run in them.  
 At the bottom of this menu you should see a option called 
 **Tab Split Merger**. Just move your mouse over it and wait for the sub menu 
 to open.
@@ -11,25 +11,26 @@ to open.
 This option is always visible.  
 By clicking it, you will be redirected to this Documentation file.
 
-### Set max window threshold
+### Settings…
 This option is always visible.  
-By clicking it, you will be prompted for an Integer number, which specifies 
-the amount of windows to be ignored before asking for confirmation when 
-splitting tabs into windows.  
+It opens the settings page, which you can also reach from *about:addons*:
+
+* **Max window threshold**: how many new windows a split may open before it 
+asks for confirmation. Whole numbers of 0 or more.  
 **Default value: 2**
+* **Repin tabs**: whether tabs that were pinned get pinned again after 
+splitting, merging or moving.  
+**Default value: true**
 
 ### Repin tabs
 This option is always visible.  
-It is a checkbox, which tells the extension whether or not it will be 
-repinning tabs when splitting tabs to windows / merging windows.  
-**Default value: true**
+A checkbox shortcut for the *Repin tabs* setting.
 
 ### Split tabs in current window
 This option is only visible if there are multiple tabs in the currently 
-focused window. By clicking it, you will be prompted for confirmation based on 
-the value set as *confirmation threshold*.  
-If you are prompted, you can click **Cancel** to stop the operation or **Ok** 
-to run the operation, which will end up all your tabs in separate windows.
+focused window. Each tab except the first one moves into its own window. If that would open more 
+windows than the *Max window threshold*, a small window asks first: click 
+**Split** to continue or **Cancel** to stop.
 
 Keyboard shortcuts
 
@@ -38,10 +39,9 @@ Keyboard shortcuts
 
 ### Split tabs in all windows
 This option is only visible if there is more than one window with multiple 
-tabs. By clicking it, you will be prompted for confirmation based on the value 
-set as *confirmation threshold*.  
-If you are prompted, you can click **Cancel** to stop the operation or **Ok** 
-to run the operation, which will end up all your tabs in separate windows.
+tabs. Each tab except the first one of every window moves into its own window. If that would open more 
+windows than the *Max window threshold*, a small window asks first: click 
+**Split** to continue or **Cancel** to stop.
 
 Keyboard shortcuts
 
